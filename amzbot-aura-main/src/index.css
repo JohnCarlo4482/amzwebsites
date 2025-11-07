@@ -1,0 +1,171 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Violet theme colors */
+    --background: 270 50% 8%;
+    --foreground: 270 20% 98%;
+    
+    --card: 270 40% 12%;
+    --card-foreground: 270 20% 98%;
+    
+    --popover: 270 40% 12%;
+    --popover-foreground: 270 20% 98%;
+    
+    --primary: 270 80% 65%;
+    --primary-foreground: 270 20% 5%;
+    
+    --secondary: 280 60% 55%;
+    --secondary-foreground: 270 20% 98%;
+    
+    --muted: 270 30% 20%;
+    --muted-foreground: 270 15% 70%;
+    
+    --accent: 290 70% 60%;
+    --accent-foreground: 270 20% 98%;
+    
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    
+    --border: 270 30% 25%;
+    --input: 270 30% 25%;
+    --ring: 270 80% 65%;
+    
+    --radius: 1rem;
+
+    /* Violet gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(270 80% 65%), hsl(280 70% 55%));
+    --gradient-dark: linear-gradient(180deg, hsl(270 50% 8%), hsl(270 45% 12%));
+    
+    /* Glows and shadows */
+    --glow-primary: 0 0 40px hsl(270 80% 65% / 0.5);
+    --shadow-primary: 0 10px 40px -10px hsl(270 80% 65% / 0.4);
+
+    --sidebar-background: 270 40% 12%;
+    --sidebar-foreground: 270 20% 98%;
+    --sidebar-primary: 270 80% 65%;
+    --sidebar-primary-foreground: 270 20% 5%;
+    --sidebar-accent: 270 30% 20%;
+    --sidebar-accent-foreground: 270 20% 98%;
+    --sidebar-border: 270 30% 25%;
+    --sidebar-ring: 270 80% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Poppins', sans-serif;
+  }
+}
+
+@layer utilities {
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+  
+  .glow-primary {
+    box-shadow: var(--glow-primary);
+  }
+  
+  .shadow-primary {
+    box-shadow: var(--shadow-primary);
+  }
+}
+
+/* Circle animations */
+@keyframes float {
+  0%, 100% { transform: translateY(0) translateX(0); }
+  25% { transform: translateY(-20px) translateX(10px); }
+  50% { transform: translateY(-10px) translateX(-10px); }
+  75% { transform: translateY(-25px) translateX(5px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.3; transform: scale(1); }
+  50% { opacity: 0.6; transform: scale(1.05); }
+}
+
+@keyframes rotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.circle-animation {
+  animation: float 8s ease-in-out infinite;
+}
+
+.circle-glow {
+  animation: pulse-glow 4s ease-in-out infinite;
+}
+
+.rotate-slow {
+  animation: rotate 20s linear infinite;
+}
+
+/* Markdown prose styling */
+.prose {
+  color: hsl(var(--foreground));
+}
+
+.prose h1, .prose h2, .prose h3, .prose h4, .prose h5, .prose h6 {
+  color: hsl(var(--primary));
+  font-weight: 600;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.prose p {
+  margin: 0.75em 0;
+}
+
+.prose strong {
+  color: hsl(var(--primary));
+  font-weight: 600;
+}
+
+.prose em {
+  color: hsl(var(--accent));
+  font-style: italic;
+}
+
+.prose ul, .prose ol {
+  margin: 0.75em 0;
+  padding-left: 1.5em;
+}
+
+.prose li {
+  margin: 0.25em 0;
+}
+
+.prose code {
+  background: hsl(var(--muted));
+  padding: 0.2em 0.4em;
+  border-radius: 0.25em;
+  font-size: 0.9em;
+}
+
+.prose pre {
+  background: hsl(var(--muted));
+  padding: 1em;
+  border-radius: 0.5em;
+  overflow-x: auto;
+}
+
+.prose blockquote {
+  border-left: 4px solid hsl(var(--primary));
+  padding-left: 1em;
+  margin: 1em 0;
+  color: hsl(var(--muted-foreground));
+}
